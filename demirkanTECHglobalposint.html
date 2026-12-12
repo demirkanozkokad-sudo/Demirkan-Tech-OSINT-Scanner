@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demirkan Tech | OSINT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#08090d;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 7%;border-bottom:1px solid #29232b;
+ display:flex;justify-content:space-between;
+}
+.logo{font-size:21px;font-weight:900}
+.logo span{color:#ff304b}
+.status{color:#40d99b;font-size:12px}
+main{max-width:950px;margin:65px auto;padding:20px}
+h1{font-size:48px;margin-bottom:10px}
+h1 span{color:#ff304b}
+.desc{color:#9298a6;line-height:1.7}
+.panel{
+ margin-top:35px;padding:25px;
+ background:#12151d;border:1px solid #292e3a;
+ border-radius:16px;
+}
+input{
+ width:100%;padding:17px;background:#090b11;
+ border:1px solid #343b49;border-radius:9px;
+ color:white;font-size:15px;margin:12px 0;
+}
+button{
+ background:#ff304b;color:white;border:0;
+ padding:15px 22px;border-radius:9px;
+ font-weight:bold;cursor:pointer;
+}
+button:hover{background:#d91f39}
+.result{
+ display:none;margin-top:25px;padding:20px;
+ background:#0a0d13;border:1px solid #303746;
+ border-radius:12px;
+}
+.item{padding:14px;border-bottom:1px solid #252b36}
+small{color:#9298a6}
+footer{text-align:center;color:#626b7c;padding:40px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">DEMIRKAN <span>TECH</span></div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+ <small style="color:#ff304b">OPEN SOURCE INTELLIGENCE</small>
+ <h1>PROFILE <span>SCANNER</span></h1>
+ <p class="desc">
+ Herkese açık profil bilgilerini düzenli bir rapora
+ dönüştür. Güvenli, sade ve modern analiz paneli.
+ </p>
+
+ <div class="panel">
+  <b>📸 INSTAGRAM USERNAME</b>
+  <input id="username" placeholder="@kullaniciadi">
+  <button onclick="scan()">START SCAN →</button>
+
+  <div class="result" id="result">
+   <h2>🔎 ANALYSIS REPORT</h2>
+   <div class="item">👤 Username: <b id="name"></b></div>
+   <div class="item">🌐 Profile: <a id="profile" target="_blank" style="color:#ff4054">Profili aç</a></div>
+   <div class="item">🔐 Password: Şifre tahmini yapılmaz.</div>
+   <div class="item">🛡️ Security: Güvenli analiz modu.</div>
+   <div class="item">📊 Public data: Manuel doğrulama gerekli.</div>
+  </div>
+ </div>
+</main>
+
+<footer>MADE BY DEMIRKAN TECH · 2026</footer>
+
+<script>
+function scan(){
+ let user=document.getElementById("username").value
+ .trim().replace(/^@/,"");
+
+ if(!/^[a-zA-Z0-9._]{1,30}$/.test(user)){
+  alert("Geçerli bir kullanıcı adı gir!");
+  return;
+ }
+
+ document.getElementById("name").textContent="@"+user;
+ document.getElementById("profile").href=
+ "https://www.instagram.com/"+encodeURIComponent(user)+"/";
+
+ document.getElementById("result").style.display="block";
+}
+</script>
+</body>
+</html>
